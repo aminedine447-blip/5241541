@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4PS1 Continuous Assessment</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#eef3f8;
+    padding:40px;
+}
+
+.container{
+    width:95%;
+    max-width:1500px;
+    margin:auto;
+}
+
+h1{
+    color:#1f7a3f;
+    text-align:center;
+    margin-bottom:30px;
+    font-size:40px;
+}
+
+.top-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.left-buttons{
+    display:flex;
+    gap:10px;
+}
+
+button{
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.25s;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+.deleteAll{
+    background:#dc2626;
+    color:white;
+    padding:12px 18px;
+}
+
+.deleteScores{
+    background:#f59e0b;
+    color:white;
+    padding:12px 18px;
+}
+
+.addStudent{
+    background:#16a34a;
+    color:white;
+    padding:12px 18px;
+}
+
+.search{
+    padding:12px;
+    width:280px;
+    border:2px solid #d1d5db;
+    border-radius:10px;
+    outline:none;
+    font-size:16px;
+}
+
+.search:focus{
+    border-color:#16a34a;
+}
+.randomBtn{
+    background:#8b5cf6;
+    color:white;
+    padding:12px 18px;
+}
+.table-box{
+    background:white;
+    border-radius:18px;
+    overflow:auto;
+    box-shadow:0 10px 25px rgba(0,0,0,.12);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:linear-gradient(90deg,#16a34a,#22c55e);
+    color:white;
+}
+
+th{
+    padding:18px;
+    font-size:18px;
+}
+
+td{
+    padding:14px;
+    border-bottom:1px solid #ececec;
+    text-align:center;
+}
+
+tbody tr:hover{
+    background:#f0fff5;
+}
+
+.nameCell{
+    text-align:left;
+    padding-left:20px;
+    font-weight:bold;
+}
+
+.scoreBox{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+}
+
+.plus{
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:#16a34a;
+    color:white;
+    font-size:20px;
+}
+
+.minus{
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:#ef4444;
+    color:white;
+    font-size:20px;
+}
+
+.score{
+    min-width:20px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.editBtn{
+    background:#3b82f6;
+    color:white;
+    padding:8px 14px;
+}
+
+.deleteBtn{
+    background:#dc2626;
+    color:white;
+    padding:8px 14px;
+}
+.back{
+    text-align:center;
+    margin-top:30px;
+}
+
+.back a{
+    display:inline-block;
+    text-decoration:none;
+    background:#334155;
+    color:white;
+    padding:10px 20px;
+    border-radius:12px;
+}
+
+.back a:hover{
+    background:#475569;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>4PS1</h1>
+
+<div class="top-bar">
+
+<div class="left-buttons">
+
+<button class="deleteAll" onclick="deleteAllStudents()">
+Delete All
+</button>
+
+<button class="deleteScores" onclick="deleteScores()">
+Delete Scores
+</button>
+
+<button class="addStudent" onclick="addStudent()">
++ Add Student
+</button>
+<button class="randomBtn" onclick="randomStudent()">
+🎲 Random Student
+</button>
+</div>
+
+<input
+type="text"
+id="search"
+class="search"
+placeholder="Search student..."
+onkeyup="searchStudent()">
+
+</div>
+
+<div class="table-box">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Students' Name</th>
+
+<th>oral C.P</th>
+
+<th>reading / writing</th>
+
+<th>copybook / participation</th>
+
+<th>project / songs</th>
+
+<th>Edit</th>
+
+<th>Delete</th>
+
+</tr>
+
+</thead>
+
+<tbody id="studentsTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+function randomStudent(){
+
+    if(students.length===0){
+        alert("No students found.");
+        return;
+    }
+
+    const rows =
+    document.querySelectorAll("#studentsTable tr");
+
+    rows.forEach(r=>{
+        r.style.background="";
+    });
+
+    const randomIndex =
+    Math.floor(Math.random()*students.length);
+
+    rows[randomIndex].style.background="#fde68a";
+setTimeout(function(){
+
+    rows[randomIndex].style.background="";
+
+},3000);
+    alert(
+        "Selected Student:\n\n"+
+        students[randomIndex].name
+    );
+
+}
+let students =
+JSON.parse(localStorage.getItem("students4ps1")) || [];
+
+function save(){
+
+localStorage.setItem(
+"students4ps1",
+JSON.stringify(students)
+);
+
+}
+
+function render(){
+
+const table =
+document.getElementById("studentsTable");
+
+table.innerHTML="";
+
+students.forEach((student,index)=>{
+
+const row=document.createElement("tr");
+
+row.innerHTML=`
+
+<td class="nameCell">${student.name}</td>
+
+<td>
+
+<div class="scoreBox">
+
+<button class="minus"
+onclick="changeScore(${index},0,-1)">
+-
+</button>
+
+<span class="score">
+${student.ca1}
+</span>
+
+<button class="plus"
+onclick="changeScore(${index},0,1)">
++
+</button>
+
+</div>
+
+</td>
+
+<td>
+
+<div class="scoreBox">
+
+<button class="minus"
+onclick="changeScore(${index},1,-1)">
+-
+</button>
+
+<span class="score">
+${student.ca2}
+</span>
+
+<button class="plus"
+onclick="changeScore(${index},1,1)">
++
+</button>
+
+</div>
+
+</td>
+
+<td>
+
+<div class="scoreBox">
+
+<button class="minus"
+onclick="changeScore(${index},2,-1)">
+-
+</button>
+
+<span class="score">
+${student.ca3}
+</span>
+
+<button class="plus"
+onclick="changeScore(${index},2,1)">
++
+</button>
+
+</div>
+
+</td>
+
+<td>
+
+<div class="scoreBox">
+
+<button class="minus"
+onclick="changeScore(${index},3,-1)">
+-
+</button>
+
+<span class="score">
+${student.ca4}
+</span>
+
+<button class="plus"
+onclick="changeScore(${index},3,1)">
++
+</button>
+
+</div>
+
+</td>
+
+<td>
+
+<button
+class="editBtn"
+onclick="editStudent(${index})">
+
+Edit
+
+</button>
+
+</td>
+
+<td>
+
+<button
+class="deleteBtn"
+onclick="deleteStudent(${index})">
+
+Delete
+
+</button>
+
+</td>
+
+`;
+
+table.appendChild(row);
+
+});
+
+save();
+
+}
+
+function addStudent(){
+
+const name =
+prompt("Student Name");
+
+if(!name) return;
+
+students.push({
+
+name:name,
+
+ca1:0,
+
+ca2:0,
+
+ca3:0,
+
+ca4:0
+
+});
+
+render();
+
+}
+
+function editStudent(index){
+
+const newName =
+prompt(
+"New Student Name",
+students[index].name
+);
+
+if(!newName) return;
+
+students[index].name=newName;
+
+render();
+
+}
+
+function deleteStudent(index){
+
+if(confirm("Delete this student?")){
+
+students.splice(index,1);
+
+render();
+
+}
+
+}
+
+function deleteAllStudents(){
+
+if(confirm("Delete all students?")){
+
+students=[];
+
+render();
+
+}
+
+}
+
+function deleteScores(){
+
+if(confirm("Delete all scores?")){
+
+students.forEach(student=>{
+
+student.ca1=0;
+student.ca2=0;
+student.ca3=0;
+student.ca4=0;
+
+});
+
+render();
+
+}
+
+}
+
+function changeScore(index,column,value){
+
+    let key="";
+
+    if(column===0) key="ca1";
+    if(column===1) key="ca2";
+    if(column===2) key="ca3";
+    if(column===3) key="ca4";
+
+    students[index][key]+=value;
+
+
+    render();
+
+}
+
+function searchStudent(){
+
+    const value=
+    document.getElementById("search")
+    .value
+    .toLowerCase();
+
+    const rows=
+    document.querySelectorAll("#studentsTable tr");
+
+    rows.forEach(row=>{
+
+        const name=
+        row.querySelector(".nameCell")
+        .textContent
+        .toLowerCase();
+
+        if(name.includes(value))
+            row.style.display="";
+        else
+            row.style.display="none";
+
+    });
+
+}
+
+render();
+
+</script>
+    <div class="back">
+    <a href="ongoin assessment.html">previous page</a>   
+	<a href="index.html">home page</a>
+    </div>
+</body>
+</html>

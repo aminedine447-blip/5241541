@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ongoing assessment</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Cairo",sans-serif;
+}
+.back{
+    text-align:center;
+    margin-top:30px;
+}
+
+.back a{
+    display:inline-block;
+    text-decoration:none;
+    background:#334155;
+    color:white;
+    padding:10px 20px;
+    border-radius:12px;
+}
+
+.back a:hover{
+    background:#475569;
+}
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0b6b3a,#2ecc71,#b7f8c6);
+}
+
+.container{
+    width:90%;
+    max-width:900px;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 20px 40px rgba(0,0,0,.2);
+    border:1px solid rgba(255,255,255,.3);
+    text-align:center;
+}
+
+h1{
+    color:white;
+    margin-bottom:35px;
+    font-size:35px;
+    text-shadow:2px 2px 8px rgba(0,0,0,.3);
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+button{
+    padding:20px;
+    font-size:22px;
+    font-weight:bold;
+    color:white;
+    border:none;
+    border-radius:18px;
+    cursor:pointer;
+    background:linear-gradient(135deg,#27ae60,#2ecc71);
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+    transition:.35s;
+}
+
+button:hover{
+    transform:translateY(-8px) scale(1.04);
+    background:linear-gradient(135deg,#1e8449,#58d68d);
+    box-shadow:0 15px 30px rgba(0,0,0,.35);
+}
+
+button:active{
+    transform:scale(.96);
+}
+
+@media(max-width:700px){
+    .buttons{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:450px){
+    .buttons{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>📚 ongoing assessment</h1>
+
+<div class="buttons">
+    <button onclick="window.location.href='3ps1.html'">3PS1</button>
+    <button onclick="window.location.href='3ps2.html'">3PS2</button>
+    <button onclick="window.location.href='3ps3.html'">3PS3</button>
+
+    <button onclick="window.location.href='4ps1.html'">4PS1</button>
+    <button onclick="window.location.href='4ps2.html'">4PS2</button>
+    <button onclick="window.location.href='4ps3.html'">4PS3</button>
+
+    <button onclick="window.location.href='5ps1.html'">5PS1</button>
+    <button onclick="window.location.href='5ps2.html'">5PS2</button>
+    <button onclick="window.location.href='5ps3.html'">5PS3</button>
+    
+	</div>
+ 
+	<div class="back">
+	<a href="index.html">home page</a>
+</div>
+
+</div>
+
+</body>
+</html>
